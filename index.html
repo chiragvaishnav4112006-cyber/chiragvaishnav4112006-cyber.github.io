@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chirag Vaishnav | Python Developer</title>
+<meta name="description" content="Portfolio of Chirag Vaishnav: Python projects, certificates and academic results.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700;800&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --paper:#EEF2F7; --card:#FFFFFF; --ink:#101828; --muted:#51607A;
+  --cobalt:#2F4BFF; --amber:#FFB400; --line:#D5DDEA; --term:#0E1530;
+  --display:'Bricolage Grotesque','Segoe UI',Arial,sans-serif;
+  --body:'DM Sans','Segoe UI',Arial,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+body{font-family:var(--body);background:var(--paper);color:var(--ink);line-height:1.6;font-size:17px}
+a{color:var(--cobalt)}
+:focus-visible{outline:3px solid var(--amber);outline-offset:3px}
+.wrap{max-width:1000px;margin:0 auto;padding:0 20px}
+
+/* nav */
+nav{position:sticky;top:0;z-index:10;background:rgba(238,242,247,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--line)}
+nav .wrap{display:flex;gap:6px 18px;align-items:center;justify-content:space-between;flex-wrap:wrap;padding-top:10px;padding-bottom:10px}
+nav b{font-family:var(--display);font-size:1.1rem}
+nav ul{list-style:none;display:flex;gap:4px 16px;flex-wrap:wrap}
+nav a{text-decoration:none;color:var(--muted);font-weight:500;font-size:.95rem}
+nav a:hover{color:var(--cobalt)}
+
+/* hero */
+.hero{padding:56px 0 48px}
+.hero .wrap{display:grid;gap:32px;grid-template-columns:1.05fr 1fr;align-items:center}
+.hero h1{font-family:var(--display);font-weight:800;font-size:clamp(2.4rem,7vw,4.2rem);line-height:1.02;letter-spacing:-.02em}
+.hero p{margin-top:18px;color:var(--muted);max-width:46ch}
+.btns{margin-top:26px;display:flex;gap:12px;flex-wrap:wrap}
+.btn{display:inline-block;padding:12px 22px;border-radius:8px;font-weight:700;text-decoration:none;border:2px solid var(--ink)}
+.btn.main{background:var(--ink);color:#fff}
+.btn.main:hover{background:var(--cobalt);border-color:var(--cobalt)}
+.btn.alt{color:var(--ink)}
+.btn.alt:hover{background:var(--amber);border-color:var(--amber)}
+.term{background:var(--term);color:#DDE6FF;border-radius:12px;padding:0 0 18px;font-family:ui-monospace,Consolas,Menlo,monospace;font-size:.95rem;box-shadow:8px 8px 0 var(--amber);min-height:230px}
+.term .bar{display:flex;gap:7px;padding:12px 14px;border-bottom:1px solid #26305A}
+.term .bar i{width:11px;height:11px;border-radius:50%;background:#3B4780;display:block}
+.term pre{padding:16px 18px 0;white-space:pre-wrap;word-break:break-word;font:inherit}
+.term .ps{color:#7C93FF}.term .out{color:#FFD066}
+.caret{display:inline-block;width:8px;height:1.1em;background:#DDE6FF;vertical-align:text-bottom;animation:blink 1s steps(1) infinite}
+@keyframes blink{50%{opacity:0}}
+
+/* sections */
+section{padding:52px 0;border-top:1px solid var(--line)}
+h2{font-family:var(--display);font-size:clamp(1.7rem,4vw,2.3rem);letter-spacing:-.01em;margin-bottom:8px}
+.sub{color:var(--muted);margin-bottom:26px;max-width:60ch}
+.grid{display:grid;gap:18px;grid-template-columns:repeat(auto-fit,minmax(250px,1fr))}
+.card{background:var(--card);border:1px solid var(--line);border-radius:10px;padding:22px}
+.card h3{font-family:var(--display);font-size:1.2rem;margin-bottom:6px}
+.card p{color:var(--muted);font-size:.97rem}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
+.tags span{background:var(--paper);border-radius:5px;padding:2px 9px;font-size:.82rem;font-weight:500}
+.card .link{display:inline-block;margin-top:14px;font-weight:700;text-decoration:none}
+.card .link:hover{text-decoration:underline}
+.card.proj{transition:transform .2s,box-shadow .2s}
+.card.proj:hover{transform:translateY(-4px);box-shadow:5px 5px 0 var(--cobalt)}
+
+/* about */
+.facts{display:grid;gap:10px 24px;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));margin-top:18px}
+.facts div{border-left:4px solid var(--amber);padding-left:12px}
+.facts small{display:block;color:var(--muted);font-size:.82rem}
+
+/* skills */
+.skill{margin-bottom:16px}
+.skill .top{display:flex;justify-content:space-between;font-weight:500;margin-bottom:5px}
+.track{height:10px;background:var(--line);border-radius:6px;overflow:hidden}
+.fill{height:100%;width:0;background:var(--cobalt);border-radius:6px;transition:width 1.2s cubic-bezier(.2,.8,.2,1)}
+.skills-cols{display:grid;gap:0 40px;grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
+
+/* timeline + table */
+.tl{border-left:3px solid var(--cobalt);padding-left:20px;margin-left:6px}
+.tl .item{margin-bottom:22px;position:relative}
+.tl .item::before{content:"";position:absolute;left:-29px;top:7px;width:13px;height:13px;border-radius:50%;background:var(--amber);border:3px solid var(--paper)}
+.tl .item b{font-family:var(--display);font-size:1.1rem}
+.tl .item span{color:var(--muted);display:block;font-size:.93rem}
+.scroll{overflow-x:auto;margin-top:22px;border:1px solid var(--line);border-radius:10px;background:var(--card)}
+table{width:100%;border-collapse:collapse;min-width:480px}
+th,td{padding:12px 16px;text-align:left;border-bottom:1px solid var(--line)}
+th{background:var(--ink);color:#fff;font-weight:500;font-size:.92rem}
+tr:last-child td{border-bottom:0}
+
+/* certificates */
+.cert{border-top:5px solid var(--amber)}
+.cert small{color:var(--muted)}
+
+.shot img{width:100%;height:190px;object-fit:contain;background:#fff;border:1px solid var(--line);border-radius:6px;margin-bottom:12px;display:block}
+.badge{display:inline-block;background:var(--amber);font-weight:700;font-size:.8rem;border-radius:5px;padding:2px 9px;margin-bottom:8px}
+/* contact + footer */
+.contact a{display:inline-block;margin:6px 14px 6px 0;font-weight:700}
+footer{padding:28px 0;color:var(--muted);font-size:.9rem;border-top:1px solid var(--line)}
+
+@media (max-width:760px){
+  .hero .wrap{grid-template-columns:1fr}
+  body{font-size:16px}
+}
+@media (prefers-reduced-motion:reduce){
+  html{scroll-behavior:auto}
+  .caret{animation:none}
+  .fill{transition:none}
+  .card.proj{transition:none}
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="wrap">
+    <b>Chirag Vaishnav</b>
+    <ul>
+      <li><a href="#about">About</a></li>
+      <li><a href="#skills">Skills</a></li>
+      <li><a href="#projects">Projects</a></li>
+      <li><a href="#education">Education</a></li>
+      <li><a href="#certificates">Certificates</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Hi, I am Chirag Vaishnav.<br>I build with Python.</h1>
+      <p>BCA student who builds working Python tools: a voice assistant, a BMI calculator, a password generator and a chat application. Open to internships and entry-level roles.</p>
+      <div class="btns">
+        <a class="btn main" href="#projects">See my projects</a>
+        <a class="btn alt" href="#contact">Contact me</a>
+      </div>
+    </div>
+    <div class="term" aria-label="Python shell introducing the developer">
+      <div class="bar"><i></i><i></i><i></i></div>
+      <pre id="typed" aria-live="off"></pre>
+    </div>
+  </div>
+</header>
+
+<section id="about">
+  <div class="wrap">
+    <h2>About me</h2>
+    <p class="sub">I am a BCA student who learns by building. My Python projects cover voice control, desktop apps, databases and networking. I also take part in college events and won first position in a reel-making competition.</p>
+    <div class="facts">
+      <div><small>Name</small>Chirag Vaishnav</div>
+      <div><small>Studying</small>BCA, Rawal Institute of Management (Maharshi Dayanand University)</div>
+      <div><small>Languages</small>Hindi, English</div>
+      <div><small>Looking for</small>Python internship or entry-level role</div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div class="wrap">
+    <h2>Skills</h2>
+    <p class="sub">The tools I use to build my projects.</p>
+    <div class="skills-cols" id="skillList">
+      <div>
+        <div class="skill"><div class="top"><span>Python</span><span>80%</span></div><div class="track"><div class="fill" data-level="80"></div></div></div>
+        <div class="skill"><div class="top"><span>Tkinter (GUI)</span><span>70%</span></div><div class="track"><div class="fill" data-level="70"></div></div></div>
+        <div class="skill"><div class="top"><span>SQLite and CSV</span><span>65%</span></div><div class="track"><div class="fill" data-level="65"></div></div></div>
+      </div>
+      <div>
+        <div class="skill"><div class="top"><span>Sockets and threading</span><span>60%</span></div><div class="track"><div class="fill" data-level="60"></div></div></div>
+        <div class="skill"><div class="top"><span>HTML and CSS</span><span>60%</span></div><div class="track"><div class="fill" data-level="60"></div></div></div>
+        <div class="skill"><div class="top"><span>Git and GitHub</span><span>55%</span></div><div class="track"><div class="fill" data-level="55"></div></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="projects">
+  <div class="wrap">
+    <h2>Projects</h2>
+    <p class="sub">Open the voice assistant live, and find the code for all projects on my GitHub.</p>
+    <div class="grid">
+      <article class="card proj">
+        <h3>Voice assistant</h3>
+        <p>Listens to spoken commands, replies by voice, checks the weather and sends email.</p>
+        <div class="tags"><span>speech_recognition</span><span>pyttsx3</span><span>OpenWeatherMap</span><span>smtplib</span></div>
+        <a class="link" href="https://chiragvaishnav4112006-cyber.github.io/voice-assistant/" target="_blank" rel="noopener">Open live project</a>
+      </article>
+      <article class="card proj">
+        <h3>BMI calculator</h3>
+        <p>Calculates BMI from height and weight, saves records and shows a trend chart.</p>
+        <div class="tags"><span>Tkinter</span><span>SQLite</span><span>matplotlib</span></div>
+        <a class="link" href="https://github.com/chiragvaishnav4112006-cyber" target="_blank" rel="noopener">See my GitHub</a>
+      </article>
+      <article class="card proj">
+        <h3>Password generator</h3>
+        <p>Creates strong random passwords with a strength bar, copy button and history.</p>
+        <div class="tags"><span>Tkinter</span><span>secrets</span><span>pyperclip</span></div>
+        <a class="link" href="https://github.com/chiragvaishnav4112006-cyber" target="_blank" rel="noopener">See my GitHub</a>
+      </article>
+      <article class="card proj">
+        <h3>Chat application</h3>
+        <p>Multi-user chat over sockets with rooms, login and saved message history.</p>
+        <div class="tags"><span>sockets</span><span>threading</span><span>SQLite</span></div>
+        <a class="link" href="https://github.com/chiragvaishnav4112006-cyber" target="_blank" rel="noopener">See my GitHub</a>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="education">
+  <div class="wrap">
+    <h2>Education</h2>
+    <p class="sub">Original marksheets can be shared on request.</p>
+    <div class="tl">
+      <div class="item"><b>BCA (4-year), Rawal Institute of Management</b><span>Maharshi Dayanand University, Rohtak. 2025 to present</span><span>Semester 1 (Dec 2025): 84.87%, SGPA 9.05</span><span>Highlights: Problem Solving Techniques 115/125, Computer Architecture 99/125</span></div>
+      <div class="item"><b>12th, CBSE (2025)</b><span>Rawal Convent School, Ballabgarh</span><span>Passed with about 80.8% in the best five subjects (calculated from the marks statement)</span><span>Subjects: English, Hindi, Political Science, History, Physical Education, Computer Science</span></div>
+      <div class="item"><b>10th, CBSE (2023)</b><span>Rawal Convent School, Ballabgarh</span><span>Passed with 52.4% (calculated from the marks statement)</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="certificates">
+  <div class="wrap">
+    <h2>Certificates</h2>
+    <p class="sub">Tap a certificate to see the full image.</p>
+    <div class="grid">
+      <article class="card cert">
+        <a class="shot" href="cert-teej-reel.jpg" target="_blank" rel="noopener"><img src="cert-teej-reel.jpg" alt="Certificate: Teej reel making" loading="lazy"></a>
+        <span class="badge">1st position</span><h3>Teej reel making</h3>
+        <small>Rawal Institute of Management, 13 Aug 2026</small>
+        <p>Won first position in the reel-making event at college.</p>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="cert-ducat-data-science.jpg" target="_blank" rel="noopener"><img src="cert-ducat-data-science.jpg" alt="Certificate: Industrial visit on Data Science" loading="lazy"></a>
+        <h3>Industrial visit on Data Science</h3>
+        <small>DUCAT, 4 Feb 2026</small>
+        <p>Completed a one-day industrial visit on Data Science.</p>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="cert-rawfest-2k26.jpg" target="_blank" rel="noopener"><img src="cert-rawfest-2k26.jpg" alt="Certificate: Rawfest 2K26" loading="lazy"></a>
+        <h3>Rawfest 2K26</h3>
+        <small>Rawal Institute of Management, 12 and 13 Feb 2026</small>
+        <p>Took part in the college techno-cultural and sports fest.</p>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="cert-score-talent-hunt.jpg" target="_blank" rel="noopener"><img src="cert-score-talent-hunt.jpg" alt="Certificate: SCORE Talent Hunt Exam" loading="lazy"></a>
+        <h3>SCORE Talent Hunt Exam</h3>
+        <small>Infinity Learn by Sri Chaitanya, 3 May 2024</small>
+        <p>Took part in the SCORE talent hunt exam.</p>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="cert-drawing-2019.jpg" target="_blank" rel="noopener"><img src="cert-drawing-2019.jpg" alt="Certificate: II Open Drawing Competition" loading="lazy"></a>
+        <span class="badge">Second runner-up</span><h3>II Open Drawing Competition</h3>
+        <small>Learning Minds, Faridabad, 31 Mar 2019</small>
+        <p>Second runner-up in the senior category.</p>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="cert-carrom-2019.jpg" target="_blank" rel="noopener"><img src="cert-carrom-2019.jpg" alt="Certificate: II Open Carrom Championship" loading="lazy"></a>
+        <h3>II Open Carrom Championship</h3>
+        <small>Learning Minds, Faridabad, 25 and 26 Jan 2019</small>
+        <p>Played in the district open carrom championship.</p>
+      </article>
+      <article class="card cert">
+        <a class="shot" href="cert-chess-2018.jpg" target="_blank" rel="noopener"><img src="cert-chess-2018.jpg" alt="Certificate: II Open Chess Championship" loading="lazy"></a>
+        <h3>II Open Chess Championship</h3>
+        <small>Learning Minds, Faridabad, 24 and 25 Nov 2018</small>
+        <p>Played in the district open chess championship.</p>
+      </article>
+    </div>
+  </div>
+</section>
+
+<section id="contact">
+  <div class="wrap contact">
+    <h2>Contact</h2>
+    <p class="sub">Hiring or have a question? Write to me and I will reply as soon as I can.</p>
+    <a href="mailto:chiragvaishnav4112006@gmail.com">chiragvaishnav4112006@gmail.com</a>
+    <a href="https://github.com/chiragvaishnav4112006-cyber" target="_blank" rel="noopener">GitHub</a>
+  </div>
+</section>
+
+<footer><div class="wrap">&copy; <span id="yr">2026</span> Chirag Vaishnav</div></footer>
+
+<script>
+(function(){
+  var reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+  /* Hero: Python shell types itself once on load */
+  var lines = [
+    ['>>> ', 'from me import portfolio', 'in'],
+    ['>>> ', 'portfolio.name', 'in'],
+    ['', "'Chirag Vaishnav'", 'out'],
+    ['>>> ', 'portfolio.role', 'in'],
+    ['', "'Python Developer'", 'out'],
+    ['>>> ', 'portfolio.open_to_work()', 'in'],
+    ['', 'True', 'out']
+  ];
+  var el = document.getElementById('typed');
+  function esc(s){return s.replace(/&/g,'&amp;').replace(/</g,'&lt;')}
+  function render(done, partial){
+    var html = '';
+    for (var i=0;i<done;i++){
+      var l = lines[i];
+      html += (l[0] ? '<span class="ps">'+esc(l[0])+'</span>' : '') +
+              (l[2]==='out' ? '<span class="out">'+esc(l[1])+'</span>' : esc(l[1])) + '\n';
+    }
+    if (partial !== null){
+      var c = lines[done];
+      html += '<span class="ps">'+esc(c[0])+'</span>'+esc(partial);
+    }
+    el.innerHTML = html + '<span class="caret"></span>';
+  }
+  if (reduce){ render(lines.length, null); }
+  else {
+    var li = 0, ci = 0;
+    (function tick(){
+      if (li >= lines.length){ render(lines.length, null); return; }
+      var l = lines[li];
+      if (l[2]==='out'){ li++; ci = 0; render(li, null); setTimeout(tick, 350); return; }
+      ci++;
+      render(li, l[1].slice(0, ci));
+      if (ci >= l[1].length){ li++; ci = 0; setTimeout(tick, 450); }
+      else setTimeout(tick, 55);
+    })();
+  }
+
+  /* Skill bars fill when scrolled into view */
+  var fills = document.querySelectorAll('.fill');
+  function fillAll(){ fills.forEach(function(f){ f.style.width = f.dataset.level + '%'; }); }
+  if ('IntersectionObserver' in window && !reduce){
+    var io = new IntersectionObserver(function(es){
+      es.forEach(function(e){ if (e.isIntersecting){ fillAll(); io.disconnect(); } });
+    }, {threshold:.3});
+    io.observe(document.getElementById('skillList'));
+  } else { fillAll(); }
+
+  document.getElementById('yr').textContent = new Date().getFullYear();
+})();
+</script>
+</body>
+</html>
